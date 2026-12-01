@@ -18,8 +18,8 @@ public class Train {
 	}
 
 	public void notifyChange() {
-		for(int i=0; i< observers.size(); i++) {
-			observers.get(i).notifyChange(this);
+		for(TrainObserver observer : List.copyOf(observers)) {
+			observer.notifyChange(this);
 		}
 	}
 	
