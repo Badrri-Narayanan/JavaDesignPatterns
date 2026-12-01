@@ -1,5 +1,7 @@
 package designpatterns.behavioural.interpreter;
 
+import java.util.Map;
+
 public interface Expression {
-	String interpret(String context);
+	int interpret(Map<String, Integer> variables);
 }

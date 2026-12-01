@@ -1,6 +1,7 @@
 package designpatterns;
 
 import java.util.List;
+import java.util.Map;
 
 import designpatterns.behavioural.chainofresponsibility.DocumentHandler;
 import designpatterns.behavioural.chainofresponsibility.SlideshowDocumentHandler;
@@ -10,8 +11,12 @@ import designpatterns.behavioural.command.CommandPatternButton;
 import designpatterns.behavioural.command.Document;
 import designpatterns.behavioural.command.PrintCommand;
 import designpatterns.behavioural.command.SaveCommand;
+import designpatterns.behavioural.interpreter.AddExpression;
 import designpatterns.behavioural.interpreter.Expression;
-import designpatterns.behavioural.interpreter.FirstLetterNotUnderscore;
+import designpatterns.behavioural.interpreter.ExpressionParser;
+import designpatterns.behavioural.interpreter.MultiplyExpression;
+import designpatterns.behavioural.interpreter.NumberExpression;
+import designpatterns.behavioural.interpreter.VariableExpression;
 import designpatterns.behavioural.iterator.Iterator;
 import designpatterns.behavioural.iterator.LinkedList;
 import designpatterns.behavioural.mediator.Button;
@@ -181,12 +186,14 @@ public class DesignPatterns {
 	}
 	
 	public static void interpreterPattern() {
-		String context = "_Int";
-		Expression firstLetterNotUnderscore = new FirstLetterNotUnderscore();
+		Expression expression = new MultiplyExpression(
+				new AddExpression(new VariableExpression("x"), new NumberExpression(2)),
+				new VariableExpression("y"));
+		System.out.println(expression + " with x=3, y=4 = " + expression.interpret(Map.of("x", 3, "y", 4)));
 		
-		String result = firstLetterNotUnderscore.interpret(context);
-		
-		System.out.println(result);
+		Expression parsed = ExpressionParser.parse("price qty * discount -");
+		System.out.println(parsed + " with price=25, qty=4, discount=10 = "
+				+ parsed.interpret(Map.of("price", 25, "qty", 4, "discount", 10)));
 	}
 	
 	public static void commandPattern() {
