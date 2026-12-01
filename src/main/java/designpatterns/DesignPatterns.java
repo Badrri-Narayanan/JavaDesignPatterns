@@ -22,7 +22,7 @@ import designpatterns.behavioural.iterator.Iterator;
 import designpatterns.behavioural.iterator.LinkedList;
 import designpatterns.behavioural.mediator.Button;
 import designpatterns.behavioural.mediator.Fan;
-import designpatterns.behavioural.mediator.Mediator;
+import designpatterns.behavioural.mediator.FanMediator;
 import designpatterns.behavioural.mediator.PowerSupplier;
 import designpatterns.behavioural.memento.Editor;
 import designpatterns.behavioural.observer.CompanyWebsite;
@@ -152,17 +152,12 @@ public class DesignPatterns {
 	
 	public static void mediatorPattern() {
 		Button button = new Button();
-        Fan fan = new Fan();
-        PowerSupplier powerSupplier = new PowerSupplier();
-        
-        Mediator mediator = new Mediator(button, fan, powerSupplier);
-        
-        button.setMediator(mediator);
-        fan.setMediator(mediator);
-        
-        button.press();
-        button.press();
-  }
+		Fan fan = new Fan();
+		new FanMediator(button, fan, new PowerSupplier());
+		
+		button.press();
+		button.press();
+	}
 	
 	public static void iteratorPattern() {
 		LinkedList<String> list = new LinkedList<>();

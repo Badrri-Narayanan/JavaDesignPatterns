@@ -1,11 +1,19 @@
 package designpatterns.behavioural.mediator;
 
 public class PowerSupplier {
-    public void turnOn() {
-        System.out.println("Turning on");
-    }
+	private boolean supplying = false;
 
-    public void turnOff() {
-        System.out.println("Turning off");
-    }
+	public boolean isSupplying() {
+		return supplying;
+	}
+
+	public void turnOn() {
+		supplying = true;
+		System.out.println("Power supply on");
+	}
+
+	public void turnOff() {
+		supplying = false;
+		System.out.println("Power supply off");
+	}
 }

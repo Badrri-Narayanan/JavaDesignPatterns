@@ -1,17 +1,8 @@
 package designpatterns.behavioural.mediator;
 
 public class Fan {
-    private Mediator mediator;
-    private boolean isOn = false;
-
-    public void turnOn() {
-        mediator.start();
-        isOn = true;
-    }
-
-    public Mediator getMediator() {
-		return mediator;
-	}
+	private Mediator mediator;
+	private boolean isOn = false;
 
 	public void setMediator(Mediator mediator) {
 		this.mediator = mediator;
@@ -21,21 +12,13 @@ public class Fan {
 		return isOn;
 	}
 
-	public void setOn(boolean isOn) {
-		this.isOn = isOn;
-	}
-
-	public Fan(Mediator mediator, boolean isOn) {
-		super();
-		this.mediator = mediator;
-		this.isOn = isOn;
+	public void turnOn() {
+		isOn = true;
+		mediator.fanTurnedOn();
 	}
 
 	public void turnOff() {
-        isOn = false;
-        mediator.stop();
-    }
-	
-	public Fan() {
+		isOn = false;
+		mediator.fanTurnedOff();
 	}
 }
