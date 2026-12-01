@@ -1,7 +1,7 @@
 package designpatterns.behavioural.state;
 
 public interface PackageState {
-	void next(Package pkg);
-	void prev(Package pkg);
+	void next(Parcel parcel);
+	void prev(Parcel parcel);
 	void printStatus();
 }

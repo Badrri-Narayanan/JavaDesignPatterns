@@ -2,12 +2,12 @@ package designpatterns.behavioural.state;
 
 public class OrderedState implements PackageState {
 
-	public void next(Package pkg) {
-		pkg.setState(new DeliveredState());
+	public void next(Parcel parcel) {
+		parcel.setState(new ShippedState());
 	}
 
-	public void prev(Package pkg) {
-		System.out.println("The package is in its root state.");
+	public void prev(Parcel parcel) {
+		System.out.println("The parcel is in its root state.");
 	}
 
 	public void printStatus() {

@@ -31,7 +31,7 @@ import designpatterns.behavioural.observer.Passenger;
 import designpatterns.behavioural.observer.QaTeam;
 import designpatterns.behavioural.observer.Train;
 import designpatterns.behavioural.observer.WebsiteStatus;
-import designpatterns.behavioural.state.Package;
+import designpatterns.behavioural.state.Parcel;
 import designpatterns.behavioural.strategy.AddOperation;
 import designpatterns.behavioural.strategy.Context;
 import designpatterns.behavioural.strategy.MultiplyOperation;
@@ -81,8 +81,8 @@ public class DesignPatterns {
 	}
 	
 	public static void statePattern() {
-		Package laptop = new Package();
-		System.out.println("Thanks for buying a new laptop from Lenovo");
+		Parcel laptop = new Parcel();
+		System.out.println("Thanks for ordering a new laptop");
 		laptop.printStatus();
 		laptop.nextState();
 		laptop.printStatus();
