@@ -18,6 +18,7 @@ import designpatterns.behavioural.mediator.Button;
 import designpatterns.behavioural.mediator.Fan;
 import designpatterns.behavioural.mediator.Mediator;
 import designpatterns.behavioural.mediator.PowerSupplier;
+import designpatterns.behavioural.memento.Editor;
 import designpatterns.behavioural.observer.CompanyWebsite;
 import designpatterns.behavioural.observer.DevTeam;
 import designpatterns.behavioural.observer.Observer;
@@ -105,6 +106,20 @@ public class DesignPatterns {
 	}
 	
 	public static void mementoPattern() {
+		Editor editor = new Editor();
+		editor.write("Hello");
+		editor.write("Hello, World");
+		editor.write("Hello, World!!!");
+		System.out.println("Current: " + editor.getContent());
+		
+		editor.undo();
+		System.out.println("Current: " + editor.getContent());
+		
+		editor.undo();
+		System.out.println("Current: " + editor.getContent());
+	}
+	
+	public static void websiteObserverPattern() {
 		CompanyWebsite gartnerWebsite = new CompanyWebsite();
 		
 		Observer devTeam = new DevTeam();
