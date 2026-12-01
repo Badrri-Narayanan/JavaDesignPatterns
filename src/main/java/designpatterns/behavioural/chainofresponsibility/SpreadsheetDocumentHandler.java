@@ -7,11 +7,11 @@ public class SpreadsheetDocumentHandler extends DocumentHandler {
 	}
 
 	@Override
-	public void openDocument(String fileExtension) {
-		if(fileExtension.equals("xlsx"))
-			System.out.println("Opening the Spreadsheet document...");
+	public void openDocument(String fileName) {
+		if(hasExtension(fileName, "xlsx"))
+			System.out.println("Opening the Spreadsheet document " + fileName + "...");
 		else
-			super.openDocument(fileExtension);
+			super.openDocument(fileName);
 	}
 
 }

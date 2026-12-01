@@ -7,11 +7,11 @@ public class TextDocumentHandler extends DocumentHandler {
 	}
 
 	@Override
-	public void openDocument(String fileExtension) {
-		if(fileExtension.equals("txt"))
-			System.out.println("Opening the Text document...");
+	public void openDocument(String fileName) {
+		if(hasExtension(fileName, "txt"))
+			System.out.println("Opening the Text document " + fileName + "...");
 		else
-			super.openDocument(fileExtension);
+			super.openDocument(fileName);
 	}
 
 }

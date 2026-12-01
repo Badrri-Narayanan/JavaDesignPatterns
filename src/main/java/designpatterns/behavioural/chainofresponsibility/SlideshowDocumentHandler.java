@@ -7,11 +7,11 @@ public class SlideshowDocumentHandler extends DocumentHandler {
 	}
 
 	@Override
-	public void openDocument(String fileExtension) {
-		if(fileExtension.equals("ppt"))
-			System.out.println("Opening the Slideshow document...");
+	public void openDocument(String fileName) {
+		if(hasExtension(fileName, "ppt"))
+			System.out.println("Opening the Slideshow document " + fileName + "...");
 		else
-			super.openDocument(fileExtension);
+			super.openDocument(fileName);
 	}
 
 }

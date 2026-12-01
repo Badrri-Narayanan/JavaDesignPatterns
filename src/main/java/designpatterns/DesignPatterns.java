@@ -187,7 +187,8 @@ public class DesignPatterns {
 	public static void chainOfResponsibilityPattern() {
 		DocumentHandler documentHandler = new SlideshowDocumentHandler(new SpreadsheetDocumentHandler(new TextDocumentHandler(null)));
 		
-		String documentName = "sample.xlsx";
-		documentHandler.openDocument(documentName.split("\\.")[1]);
+		documentHandler.openDocument("budget.v2.xlsx");
+		documentHandler.openDocument("notes.txt");
+		documentHandler.openDocument("README");
 	}
 }
