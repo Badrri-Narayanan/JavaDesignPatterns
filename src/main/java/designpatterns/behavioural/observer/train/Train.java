@@ -1,4 +1,4 @@
-package designpatterns.behavioural.observer;
+package designpatterns.behavioural.observer.train;
 
 import java.util.ArrayList;
 import java.util.List;

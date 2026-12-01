@@ -25,13 +25,13 @@ import designpatterns.behavioural.mediator.Fan;
 import designpatterns.behavioural.mediator.FanMediator;
 import designpatterns.behavioural.mediator.PowerSupplier;
 import designpatterns.behavioural.memento.Editor;
-import designpatterns.behavioural.observer.CompanyWebsite;
-import designpatterns.behavioural.observer.DevTeam;
-import designpatterns.behavioural.observer.Observer;
-import designpatterns.behavioural.observer.Passenger;
-import designpatterns.behavioural.observer.QaTeam;
-import designpatterns.behavioural.observer.Train;
-import designpatterns.behavioural.observer.WebsiteStatus;
+import designpatterns.behavioural.observer.train.Passenger;
+import designpatterns.behavioural.observer.train.Train;
+import designpatterns.behavioural.observer.website.CompanyWebsite;
+import designpatterns.behavioural.observer.website.DevTeam;
+import designpatterns.behavioural.observer.website.QaTeam;
+import designpatterns.behavioural.observer.website.WebsiteObserver;
+import designpatterns.behavioural.observer.website.WebsiteStatus;
 import designpatterns.behavioural.state.Parcel;
 import designpatterns.behavioural.strategy.AddOperation;
 import designpatterns.behavioural.strategy.Context;
@@ -126,8 +126,8 @@ public class DesignPatterns {
 	public static void websiteObserverPattern() {
 		CompanyWebsite gartnerWebsite = new CompanyWebsite();
 		
-		Observer devTeam = new DevTeam();
-		Observer qaTeam = new QaTeam();
+		WebsiteObserver devTeam = new DevTeam();
+		WebsiteObserver qaTeam = new QaTeam();
 		
 		gartnerWebsite.subscribe(devTeam);
 		gartnerWebsite.subscribe(qaTeam);

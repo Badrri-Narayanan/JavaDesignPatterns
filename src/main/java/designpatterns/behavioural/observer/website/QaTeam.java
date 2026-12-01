@@ -1,10 +1,10 @@
-package designpatterns.behavioural.observer;
+package designpatterns.behavioural.observer.website;
 
-public class DevTeam implements Observer {
+public class QaTeam implements WebsiteObserver {
 
 	private WebsiteStatus status;
 	
-	public final static String TEAM_NAME = "DEV Team";
+	public final static String TEAM_NAME = "QA Team";
 	
 	public void notifyChange(WebsiteStatus status) {
 		this.status = status;
@@ -15,13 +15,13 @@ public class DevTeam implements Observer {
 	private void checkWebsiteBuild() {
 		switch(this.status) {
 		case DOWN:
-			System.out.println("We are investigating the root cause");
+			System.out.println("We noticed something strange, we will report the issue to dev team");
 			break;
 		case UP:
 			System.out.println("Everything is normal");
 			break;
 		case DEPLOYMENT_IN_PROGRESS:
-			System.out.println("We have deployed a new build and we need to verify all the changes look good");
+			System.out.println("We need to run a sanity test to make sure all the features are working fine");
 			break;
 		default:
 			System.err.println("Unknown application state");

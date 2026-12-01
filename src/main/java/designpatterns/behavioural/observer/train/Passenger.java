@@ -1,4 +1,4 @@
-package designpatterns.behavioural.observer;
+package designpatterns.behavioural.observer.train;
 
 public class Passenger implements TrainObserver {
 	private String name;

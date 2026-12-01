@@ -1,23 +1,23 @@
-package designpatterns.behavioural.observer;
+package designpatterns.behavioural.observer.website;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class CompanyWebsite {
-	private List<Observer> observers;
+	private List<WebsiteObserver> observers;
 	
 	private WebsiteStatus status;
 	
 	public CompanyWebsite() {
-		this.observers = new ArrayList<Observer>();
+		this.observers = new ArrayList<WebsiteObserver>();
 		this.status = WebsiteStatus.DOWN;
 	}
 	
-	public void subscribe(Observer observer) {
+	public void subscribe(WebsiteObserver observer) {
 		this.observers.add(observer);
 	}
 	
-	public void unsubscribe(Observer observer) {
+	public void unsubscribe(WebsiteObserver observer) {
 		this.observers.remove(observer);
 	}
 	
@@ -27,7 +27,7 @@ public class CompanyWebsite {
 	}
 
 	private void notifyChangeToAll() {
-		for(Observer observer : this.observers) {
+		for(WebsiteObserver observer : this.observers) {
 			observer.notifyChange(this.status);
 		}
 	}

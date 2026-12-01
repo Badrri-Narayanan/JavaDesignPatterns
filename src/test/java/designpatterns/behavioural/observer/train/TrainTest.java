@@ -1,4 +1,4 @@
-package designpatterns.behavioural.observer;
+package designpatterns.behavioural.observer.train;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
