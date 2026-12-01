@@ -43,7 +43,7 @@ import designpatterns.behavioural.templatemethod.Vehicle;
 import designpatterns.behavioural.visitor.Computer;
 import designpatterns.behavioural.visitor.ComputerPart;
 import designpatterns.behavioural.visitor.ComputerPartDisplayVisitor;
-import designpatterns.creational.singleton.SalaryAccount;
+import designpatterns.creational.singleton.AppConfiguration;
 
 public class DesignPatterns {
 	public static void visitorPattern() {
@@ -51,16 +51,12 @@ public class DesignPatterns {
 	    computer.accept(new ComputerPartDisplayVisitor());
 	}
 	
-	private static void createSalaryAccount() {
-		SalaryAccount salAcc = SalaryAccount.getInstance();
-		salAcc.setAccountNumber(2351123);
-		salAcc.setBankName("Canara Bank");
-		salAcc.setAccountBalance(230000);
-	}
-	
 	public static void singletonPattern() {
-		createSalaryAccount();
-		System.out.println(SalaryAccount.getInstance());
+		AppConfiguration.getInstance().set("log.level", "DEBUG");
+		
+		AppConfiguration elsewhere = AppConfiguration.getInstance();
+		System.out.println("log.level seen elsewhere: " + elsewhere.get("log.level").orElse("unset"));
+		System.out.println("Same instance: " + (elsewhere == AppConfiguration.getInstance()));
 	}
 	
 	public static void templatePattern() {
