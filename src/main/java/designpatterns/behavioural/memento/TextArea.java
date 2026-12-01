@@ -1,7 +1,7 @@
 package designpatterns.behavioural.memento;
 
 public class TextArea {
-	private String text;
+	private String text = "";
 
 	public void setText(String text) {
 		this.text = text;

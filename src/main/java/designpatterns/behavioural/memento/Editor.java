@@ -11,6 +11,7 @@ public class Editor {
 	public Editor() {
 		history = new Stack<>();
 		textArea = new TextArea();
+		history.push(textArea.takeSnapshot());
 	}
 	
 	public void write(String text) {
@@ -19,6 +20,10 @@ public class Editor {
 	}
 	
 	public void undo() {
+		if(history.size() <= 1) {
+			System.out.println("Nothing to undo");
+			return;
+		}
 		System.out.println("Undoing...");
 		history.pop();
 		textArea.restore(history.peek());
