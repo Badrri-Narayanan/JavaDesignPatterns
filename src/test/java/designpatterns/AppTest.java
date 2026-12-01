@@ -1,13 +1,31 @@
 package designpatterns;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
 class AppTest {
 
     @Test
-    void mainRunsTheSelectedDemo() {
-        assertFalse(StdOut.capture(() -> App.main(new String[0])).isBlank());
+    void runsEveryDemoWhenNoPatternIsNamed() {
+        String output = StdOut.capture(() -> App.main(new String[0]));
+
+        assertTrue(output.contains("===== singleton ====="), output);
+        assertTrue(output.contains("===== visitor ====="), output);
+    }
+
+    @Test
+    void runsOnlyTheNamedDemo() {
+        String output = StdOut.capture(() -> App.main(new String[] {"memento"}));
+
+        assertTrue(output.contains("===== memento ====="), output);
+        assertTrue(!output.contains("===== visitor ====="), output);
+    }
+
+    @Test
+    void listsAvailableDemosForAnUnknownName() {
+        String output = StdOut.capture(() -> App.main(new String[] {"flyweight"}));
+
+        assertTrue(output.contains("Unknown pattern 'flyweight'"), output);
     }
 }
