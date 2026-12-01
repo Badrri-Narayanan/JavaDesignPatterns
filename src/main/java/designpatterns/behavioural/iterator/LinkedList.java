@@ -56,8 +56,8 @@ public class LinkedList<T> {
 		
 		Node<T> temp = head;
 		
-		System.out.print("List = ");
-		while(temp.next != null) {
+		System.out.print("List =");
+		while(temp != null) {
 			System.out.print(" " + temp.data);
 			temp = temp.next;
 		}

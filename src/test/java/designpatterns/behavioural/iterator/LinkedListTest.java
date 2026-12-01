@@ -8,6 +8,8 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
+import designpatterns.StdOut;
+
 class LinkedListTest {
 
     private static <T> List<T> toList(LinkedList<T> list) {
@@ -48,5 +50,14 @@ class LinkedListTest {
         assertEquals("a", list.pop());
         assertEquals(List.of(), toList(list));
         assertNull(list.pop());
+    }
+
+    @Test
+    void printAllIncludesTheLastElement() {
+        LinkedList<String> list = new LinkedList<>();
+        list.add("a");
+        list.add("b");
+
+        assertEquals("List = a b", StdOut.capture(list::printAll).strip());
     }
 }
