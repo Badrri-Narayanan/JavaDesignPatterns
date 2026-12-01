@@ -4,17 +4,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Train {
-	private String currentStation;
-	private String nextStation;
-	List<String> route;
-	
-	List<TrainObserver> observers;
-	
+	private final List<String> route;
+	private final List<TrainObserver> observers = new ArrayList<>();
+	private int currentStationIndex = 0;
+
 	public Train(List<String> route) {
-		this.route = route;
-		currentStation = route.get(0);
-		nextStation = route.get(1);
-		observers = new ArrayList<TrainObserver>();
+		if(route.size() < 2)
+			throw new IllegalArgumentException("A route needs at least two stations");
+		this.route = List.copyOf(route);
 	}
 
 	public void notifyChange() {
@@ -22,32 +19,36 @@ public class Train {
 			observer.notifyChange(this);
 		}
 	}
-	
-	public void nextStation() {
-		if(!hasTrainReachedFinalHalt()) {
-			System.out.println(String.format("Train going from %s to %s", currentStation, nextStation));
-			currentStation = nextStation;
-			if(!hasTrainReachedFinalHalt())
-				nextStation = route.get(route.indexOf(nextStation)+1);
-		} else {
-			System.err.println("Train has reached final station");
-		}
+
+	public void depart() {
+		System.out.println(String.format("Train departing from %s", getCurrentStation()));
 		notifyChange();
 	}
-	
-	private boolean hasTrainReachedFinalHalt() {
-		return currentStation.equals(route.get(route.size()-1));
+
+	public void nextStation() {
+		if(hasTrainReachedFinalHalt()) {
+			System.err.println("Train has reached final station");
+			return;
+		}
+		String from = getCurrentStation();
+		currentStationIndex++;
+		System.out.println(String.format("Train going from %s to %s", from, getCurrentStation()));
+		notifyChange();
 	}
-	
+
+	public boolean hasTrainReachedFinalHalt() {
+		return currentStationIndex == route.size() - 1;
+	}
+
 	public void registerObserver(TrainObserver observer) {
 		observers.add(observer);
 	}
-	
+
 	public void deregisterObserver(TrainObserver observer) {
 		observers.remove(observer);
 	}
 
 	public String getCurrentStation() {
-		return currentStation;
+		return route.get(currentStationIndex);
 	}
 }

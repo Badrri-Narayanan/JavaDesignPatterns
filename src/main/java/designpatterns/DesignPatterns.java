@@ -94,6 +94,7 @@ public class DesignPatterns {
 		pattabiramSuburban.registerObserver(barryAllen);
 		pattabiramSuburban.registerObserver(robertMartin);
 		
+		pattabiramSuburban.depart();
 		pattabiramSuburban.nextStation();
 		pattabiramSuburban.nextStation();
 		pattabiramSuburban.nextStation();

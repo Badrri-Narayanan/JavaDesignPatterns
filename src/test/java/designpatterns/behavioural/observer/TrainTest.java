@@ -1,5 +1,6 @@
 package designpatterns.behavioural.observer;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
@@ -23,5 +24,29 @@ class TrainTest {
 
         assertTrue(output.contains("Asha getting off the train"), output);
         assertTrue(output.contains("Ravi getting off the train"), output);
+    }
+
+    @Test
+    void passengerBoardingAtTheFirstStationIsNotifiedOnDeparture() {
+        Train train = new Train(List.of("A", "B"));
+        train.registerObserver(new Passenger("Asha", "A", "B"));
+
+        String output = StdOut.capture(train::depart);
+
+        assertTrue(output.contains("Asha getting into the train"), output);
+    }
+
+    @Test
+    void observersAreNotNotifiedAgainOnceTheTrainHasStopped() {
+        Train train = new Train(List.of("A", "B"));
+        int[] notifications = {0};
+        train.registerObserver(t -> notifications[0]++);
+
+        train.nextStation();
+        train.nextStation();
+        train.nextStation();
+
+        assertEquals(1, notifications[0]);
+        assertEquals("B", train.getCurrentStation());
     }
 }
