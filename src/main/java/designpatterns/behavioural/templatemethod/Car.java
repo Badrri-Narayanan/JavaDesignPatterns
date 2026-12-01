@@ -1,29 +1,26 @@
 package designpatterns.behavioural.templatemethod;
 
 public class Car extends Vehicle {
+	private int remainingFuel;
 
-	public Car() {
-		fillFuelTank();
-	}
-	
-	private void fillFuelTank() {
-		this.remainingFuel = 100;
-	}
-	
-	@Override
-	boolean checkFuel() {
-		return this.remainingFuel > 0;
+	public Car(int remainingFuel) {
+		this.remainingFuel = remainingFuel;
 	}
 
 	@Override
-	boolean checkIfKeyInIngition() {
-		System.out.println("Inserting key into the Ignition");
+	protected boolean checkFuel() {
+		return remainingFuel > 0;
+	}
+
+	@Override
+	protected boolean checkIfKeyInIgnition() {
+		System.out.println("Inserting key into the ignition");
 		return true;
 	}
 
 	@Override
-	void startEngine() {
-		System.out.println("Car Engine started!");
+	protected void startEngine() {
+		System.out.println("Car engine started!");
 	}
 
 }

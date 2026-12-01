@@ -1,15 +1,13 @@
 package designpatterns.behavioural.templatemethod;
 
 public abstract class Vehicle {
-	public int remainingFuel;
-	
-	abstract boolean checkFuel();
-	abstract boolean checkIfKeyInIngition();
-	abstract void startEngine();
-	
-	// Template Pattern method
-	public void startVehicle() {
-		if(checkFuel() && checkIfKeyInIngition()) {
+
+	protected abstract boolean checkFuel();
+	protected abstract boolean checkIfKeyInIgnition();
+	protected abstract void startEngine();
+
+	public final void startVehicle() {
+		if(checkFuel() && checkIfKeyInIgnition()) {
 			startEngine();
 		} else {
 			System.out.println("Unable to start");

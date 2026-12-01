@@ -3,18 +3,18 @@ package designpatterns.behavioural.templatemethod;
 public class Bicycle extends Vehicle {
 
 	@Override
-	boolean checkFuel() {
+	protected boolean checkFuel() {
 		return true;
 	}
 
 	@Override
-	boolean checkIfKeyInIngition() {
-		System.out.println("Unlocking saftey lock");
+	protected boolean checkIfKeyInIgnition() {
+		System.out.println("Unlocking safety lock");
 		return true;
 	}
 
 	@Override
-	void startEngine() {
+	protected void startEngine() {
 		System.out.println("Bicycle is now ready to start pedalling!!");
 	}
 

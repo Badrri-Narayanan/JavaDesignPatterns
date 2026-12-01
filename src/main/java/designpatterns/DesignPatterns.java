@@ -64,8 +64,10 @@ public class DesignPatterns {
 	}
 	
 	public static void templatePattern() {
-		Vehicle car = new Car();
+		Vehicle car = new Car(100);
 		car.startVehicle();
+		Vehicle emptyCar = new Car(0);
+		emptyCar.startVehicle();
 		Vehicle cycle = new Bicycle();
 		cycle.startVehicle();
 	}
