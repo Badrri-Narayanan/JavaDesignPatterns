@@ -33,18 +33,19 @@ public class LinkedList<T> {
 			return null;
 		}
 		
-		Node<T> temp = head, prev;
-		
-		while(temp.next != null) {
-			prev = temp;
-			temp = temp.next;
-			
-			if(temp.next == null) {
-				prev.next = null;
-			}
+		if(head.next == null) {
+			T data = head.data;
+			head = null;
+			return data;
 		}
 		
-		return temp.data;
+		Node<T> secondLast = head;
+		while(secondLast.next.next != null)
+			secondLast = secondLast.next;
+		
+		T data = secondLast.next.data;
+		secondLast.next = null;
+		return data;
 	}
 	
 	public void printAll() {
