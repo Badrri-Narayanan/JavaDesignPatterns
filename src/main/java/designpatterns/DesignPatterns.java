@@ -7,10 +7,11 @@ import designpatterns.behavioural.chainofresponsibility.DocumentHandler;
 import designpatterns.behavioural.chainofresponsibility.SlideshowDocumentHandler;
 import designpatterns.behavioural.chainofresponsibility.SpreadsheetDocumentHandler;
 import designpatterns.behavioural.chainofresponsibility.TextDocumentHandler;
-import designpatterns.behavioural.command.CommandPatternButton;
+import designpatterns.behavioural.command.AppendTextCommand;
+import designpatterns.behavioural.command.ClearCommand;
+import designpatterns.behavioural.command.CommandHistory;
 import designpatterns.behavioural.command.Document;
-import designpatterns.behavioural.command.PrintCommand;
-import designpatterns.behavioural.command.SaveCommand;
+import designpatterns.behavioural.command.ToolbarButton;
 import designpatterns.behavioural.interpreter.AddExpression;
 import designpatterns.behavioural.interpreter.Expression;
 import designpatterns.behavioural.interpreter.ExpressionParser;
@@ -197,13 +198,24 @@ public class DesignPatterns {
 	}
 	
 	public static void commandPattern() {
-		CommandPatternButton saveButton = new CommandPatternButton("Save");
-		CommandPatternButton printButton = new CommandPatternButton("Print");
+		Document letter = new Document();
+		CommandHistory history = new CommandHistory();
 		
-		Document resume = new Document();
+		ToolbarButton greet = new ToolbarButton("Insert greeting", new AppendTextCommand(letter, "Dear team, "), history);
+		ToolbarButton sign = new ToolbarButton("Insert signature", new AppendTextCommand(letter, "Regards"), history);
+		ToolbarButton clear = new ToolbarButton("Clear", new ClearCommand(letter), history);
 		
-		saveButton.click(new SaveCommand(resume));
-		printButton.click(new PrintCommand(resume));
+		greet.click();
+		sign.click();
+		System.out.println("Document: " + letter.getContent());
+		
+		clear.click();
+		System.out.println("Document: " + letter.getContent());
+		
+		history.undo();
+		System.out.println("After undo: " + letter.getContent());
+		history.undo();
+		System.out.println("After undo: " + letter.getContent());
 	}
 	
 	public static void chainOfResponsibilityPattern() {
