@@ -18,4 +18,13 @@ class StrategyTest {
     void subtractWithNoOperandsIsRejected() {
         assertThrows(IllegalArgumentException.class, () -> new SubtractOperation().performOperation());
     }
+
+    @Test
+    void contextDelegatesToTheCurrentStrategy() {
+        Context context = new Context(new AddOperation());
+        assertEquals(5, context.execute(2, 3));
+
+        context.setStrategy(new MultiplyOperation());
+        assertEquals(6, context.execute(2, 3));
+    }
 }

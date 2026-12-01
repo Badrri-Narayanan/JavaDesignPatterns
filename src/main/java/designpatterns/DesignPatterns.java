@@ -70,13 +70,13 @@ public class DesignPatterns {
 	
 	public static void strategyPattern() {
 		Context context = new Context(new AddOperation());
-		System.out.println(context.performOperation(4,5));
+		System.out.println(context.execute(4, 5));
 		
-		context = new Context(new SubtractOperation());
-		System.out.println(context.performOperation(10,4,2));
+		context.setStrategy(new SubtractOperation());
+		System.out.println(context.execute(10, 4, 2));
 		
-		context = new Context(new MultiplyOperation());
-		System.out.println(context.performOperation(6,5,4,3,2));
+		context.setStrategy(new MultiplyOperation());
+		System.out.println(context.execute(6, 5, 4, 3, 2));
 	}
 	
 	public static void statePattern() {
