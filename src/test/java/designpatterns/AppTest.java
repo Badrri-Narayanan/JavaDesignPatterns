@@ -24,8 +24,8 @@ class AppTest {
 
     @Test
     void listsAvailableDemosForAnUnknownName() {
-        String output = StdOut.capture(() -> App.main(new String[] {"flyweight"}));
+        String output = StdOut.capture(() -> App.main(new String[] {"not-a-pattern"}));
 
-        assertTrue(output.contains("Unknown pattern 'flyweight'"), output);
+        assertTrue(output.contains("Unknown pattern 'not-a-pattern'"), output);
     }
 }

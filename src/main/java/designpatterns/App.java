@@ -16,13 +16,35 @@ import designpatterns.behavioural.state.StateDemo;
 import designpatterns.behavioural.strategy.StrategyDemo;
 import designpatterns.behavioural.templatemethod.TemplateMethodDemo;
 import designpatterns.behavioural.visitor.VisitorDemo;
+import designpatterns.creational.abstractfactory.AbstractFactoryDemo;
+import designpatterns.creational.builder.BuilderDemo;
+import designpatterns.creational.factorymethod.FactoryMethodDemo;
+import designpatterns.creational.prototype.PrototypeDemo;
 import designpatterns.creational.singleton.SingletonDemo;
+import designpatterns.structural.adapter.AdapterDemo;
+import designpatterns.structural.bridge.BridgeDemo;
+import designpatterns.structural.composite.CompositeDemo;
+import designpatterns.structural.decorator.DecoratorDemo;
+import designpatterns.structural.facade.FacadeDemo;
+import designpatterns.structural.flyweight.FlyweightDemo;
+import designpatterns.structural.proxy.ProxyDemo;
 
 public final class App {
 	private static final Map<String, Consumer<String[]>> DEMOS = new LinkedHashMap<>();
 
 	static {
+		DEMOS.put("abstract-factory", AbstractFactoryDemo::main);
+		DEMOS.put("builder", BuilderDemo::main);
+		DEMOS.put("factory-method", FactoryMethodDemo::main);
+		DEMOS.put("prototype", PrototypeDemo::main);
 		DEMOS.put("singleton", SingletonDemo::main);
+		DEMOS.put("adapter", AdapterDemo::main);
+		DEMOS.put("bridge", BridgeDemo::main);
+		DEMOS.put("composite", CompositeDemo::main);
+		DEMOS.put("decorator", DecoratorDemo::main);
+		DEMOS.put("facade", FacadeDemo::main);
+		DEMOS.put("flyweight", FlyweightDemo::main);
+		DEMOS.put("proxy", ProxyDemo::main);
 		DEMOS.put("chain-of-responsibility", ChainOfResponsibilityDemo::main);
 		DEMOS.put("command", CommandDemo::main);
 		DEMOS.put("interpreter", InterpreterDemo::main);
