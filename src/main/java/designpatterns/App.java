@@ -25,6 +25,7 @@ import designpatterns.structural.adapter.AdapterDemo;
 import designpatterns.structural.bridge.BridgeDemo;
 import designpatterns.structural.composite.CompositeDemo;
 import designpatterns.structural.decorator.DecoratorDemo;
+import designpatterns.structural.facade.FacadeDemo;
 
 public final class App {
 	private static final Map<String, Consumer<String[]>> DEMOS = new LinkedHashMap<>();
@@ -39,6 +40,7 @@ public final class App {
 		DEMOS.put("bridge", BridgeDemo::main);
 		DEMOS.put("composite", CompositeDemo::main);
 		DEMOS.put("decorator", DecoratorDemo::main);
+		DEMOS.put("facade", FacadeDemo::main);
 		DEMOS.put("chain-of-responsibility", ChainOfResponsibilityDemo::main);
 		DEMOS.put("command", CommandDemo::main);
 		DEMOS.put("interpreter", InterpreterDemo::main);
