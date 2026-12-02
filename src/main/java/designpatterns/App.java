@@ -17,6 +17,7 @@ import designpatterns.behavioural.strategy.StrategyDemo;
 import designpatterns.behavioural.templatemethod.TemplateMethodDemo;
 import designpatterns.behavioural.visitor.VisitorDemo;
 import designpatterns.creational.abstractfactory.AbstractFactoryDemo;
+import designpatterns.creational.builder.BuilderDemo;
 import designpatterns.creational.singleton.SingletonDemo;
 
 public final class App {
@@ -24,6 +25,7 @@ public final class App {
 
 	static {
 		DEMOS.put("abstract-factory", AbstractFactoryDemo::main);
+		DEMOS.put("builder", BuilderDemo::main);
 		DEMOS.put("singleton", SingletonDemo::main);
 		DEMOS.put("chain-of-responsibility", ChainOfResponsibilityDemo::main);
 		DEMOS.put("command", CommandDemo::main);
