@@ -3,7 +3,7 @@
 A catalogue of the 23 design patterns from *Design Patterns: Elements of Reusable Object-Oriented Software*
 (Gamma, Helm, Johnson, Vlissides), each with a small runnable example and unit tests.
 
-It is a work in progress: **14 of 23** patterns are implemented so far.
+It is a work in progress: **15 of 23** patterns are implemented so far.
 
 ## Running
 
@@ -25,7 +25,7 @@ Each demo is also a plain `main()` in its pattern's package, so you can run it d
 | --- | --- | --- | --- |
 | [Abstract Factory](src/main/java/designpatterns/creational/abstractfactory) | Create families of related objects without naming their concrete classes | Light and dark UI themes that each create a matching button and checkbox | `abstract-factory` |
 | [Builder](src/main/java/designpatterns/creational/builder) | Separate building a complex object from its representation | Pizza assembled step by step through a fluent builder that validates the result | `builder` |
-| Factory Method | Let subclasses decide which class to instantiate | _not yet_ | |
+| [Factory Method](src/main/java/designpatterns/creational/factorymethod) | Let subclasses decide which class to instantiate | Email, SMS and push notification services that each create their own notifier | `factory-method` |
 | Prototype | Create new objects by copying an existing one | _not yet_ | |
 | [Singleton](src/main/java/designpatterns/creational/singleton) | Ensure a class has one instance with a global access point | App-wide configuration using the thread-safe holder idiom | `singleton` |
 
