@@ -3,7 +3,7 @@
 A catalogue of the 23 design patterns from *Design Patterns: Elements of Reusable Object-Oriented Software*
 (Gamma, Helm, Johnson, Vlissides), each with a small runnable example and unit tests.
 
-It is a work in progress: **16 of 23** patterns are implemented so far.
+It is a work in progress: **17 of 23** patterns are implemented so far.
 
 ## Running
 
@@ -33,7 +33,7 @@ Each demo is also a plain `main()` in its pattern's package, so you can run it d
 
 | Pattern | Intent | Example | Demo name |
 | --- | --- | --- | --- |
-| Adapter | Convert one interface into another that clients expect | _not yet_ | |
+| [Adapter](src/main/java/designpatterns/structural/adapter) | Convert one interface into another that clients expect | Third-party Fahrenheit thermometer adapted to the Celsius sensor interface a climate monitor expects | `adapter` |
 | Bridge | Decouple an abstraction from its implementation | _not yet_ | |
 | Composite | Treat individual objects and groups of them uniformly | _not yet_ | |
 | Decorator | Add responsibilities to an object dynamically | _not yet_ | |

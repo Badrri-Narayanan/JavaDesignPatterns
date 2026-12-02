@@ -21,6 +21,7 @@ import designpatterns.creational.builder.BuilderDemo;
 import designpatterns.creational.factorymethod.FactoryMethodDemo;
 import designpatterns.creational.prototype.PrototypeDemo;
 import designpatterns.creational.singleton.SingletonDemo;
+import designpatterns.structural.adapter.AdapterDemo;
 
 public final class App {
 	private static final Map<String, Consumer<String[]>> DEMOS = new LinkedHashMap<>();
@@ -31,6 +32,7 @@ public final class App {
 		DEMOS.put("factory-method", FactoryMethodDemo::main);
 		DEMOS.put("prototype", PrototypeDemo::main);
 		DEMOS.put("singleton", SingletonDemo::main);
+		DEMOS.put("adapter", AdapterDemo::main);
 		DEMOS.put("chain-of-responsibility", ChainOfResponsibilityDemo::main);
 		DEMOS.put("command", CommandDemo::main);
 		DEMOS.put("interpreter", InterpreterDemo::main);
