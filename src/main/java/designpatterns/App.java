@@ -19,6 +19,7 @@ import designpatterns.behavioural.visitor.VisitorDemo;
 import designpatterns.creational.abstractfactory.AbstractFactoryDemo;
 import designpatterns.creational.builder.BuilderDemo;
 import designpatterns.creational.factorymethod.FactoryMethodDemo;
+import designpatterns.creational.prototype.PrototypeDemo;
 import designpatterns.creational.singleton.SingletonDemo;
 
 public final class App {
@@ -28,6 +29,7 @@ public final class App {
 		DEMOS.put("abstract-factory", AbstractFactoryDemo::main);
 		DEMOS.put("builder", BuilderDemo::main);
 		DEMOS.put("factory-method", FactoryMethodDemo::main);
+		DEMOS.put("prototype", PrototypeDemo::main);
 		DEMOS.put("singleton", SingletonDemo::main);
 		DEMOS.put("chain-of-responsibility", ChainOfResponsibilityDemo::main);
 		DEMOS.put("command", CommandDemo::main);
