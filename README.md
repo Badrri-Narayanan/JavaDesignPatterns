@@ -3,7 +3,7 @@
 A catalogue of the 23 design patterns from *Design Patterns: Elements of Reusable Object-Oriented Software*
 (Gamma, Helm, Johnson, Vlissides), each with a small runnable example and unit tests.
 
-It is a work in progress: **21 of 23** patterns are implemented so far.
+It is a work in progress: **22 of 23** patterns are implemented so far.
 
 ## Running
 
@@ -38,7 +38,7 @@ Each demo is also a plain `main()` in its pattern's package, so you can run it d
 | [Composite](src/main/java/designpatterns/structural/composite) | Treat individual objects and groups of them uniformly | File system tree where files and directories share size, count and render operations | `composite` |
 | [Decorator](src/main/java/designpatterns/structural/decorator) | Add responsibilities to an object dynamically | Tea and coffee wrapped in milk, sugar, cardamom and extra-shot add-ons that stack price and description | `decorator` |
 | [Facade](src/main/java/designpatterns/structural/facade) | Provide one simple interface to a subsystem | One placeOrder() call coordinating inventory, payment and shipping subsystems | `facade` |
-| Flyweight | Share fine-grained objects to save memory | _not yet_ | |
+| [Flyweight](src/main/java/designpatterns/structural/flyweight) | Share fine-grained objects to save memory | Forest of 10,000 trees sharing a handful of TreeType objects for species, colour and texture | `flyweight` |
 | Proxy | Control access to an object through a stand-in | _not yet_ | |
 
 ### Behavioural
