@@ -3,7 +3,7 @@
 A catalogue of the 23 design patterns from *Design Patterns: Elements of Reusable Object-Oriented Software*
 (Gamma, Helm, Johnson, Vlissides), each with a small runnable example and unit tests.
 
-It is a work in progress: **12 of 23** patterns are implemented so far.
+It is a work in progress: **13 of 23** patterns are implemented so far.
 
 ## Running
 
@@ -23,7 +23,7 @@ Each demo is also a plain `main()` in its pattern's package, so you can run it d
 
 | Pattern | Intent | Example | Demo name |
 | --- | --- | --- | --- |
-| Abstract Factory | Create families of related objects without naming their concrete classes | _not yet_ | |
+| [Abstract Factory](src/main/java/designpatterns/creational/abstractfactory) | Create families of related objects without naming their concrete classes | Light and dark UI themes that each create a matching button and checkbox | `abstract-factory` |
 | Builder | Separate building a complex object from its representation | _not yet_ | |
 | Factory Method | Let subclasses decide which class to instantiate | _not yet_ | |
 | Prototype | Create new objects by copying an existing one | _not yet_ | |
